@@ -4,6 +4,7 @@ export interface IUser extends Document {
   email: string;
   password: string;
   nickname: string;
+  points: number;
   profileImage?: string;
   createdAt: Date;
   updatedAt: Date;  
@@ -30,6 +31,10 @@ const userSchema = new Schema<IUser>(
       minlength: 2,
       maxlength: 20,  
     },
+    points: {
+      type: Number,
+      default: 5000,  
+    },
     profileImage: {
       type: String,  
     },
@@ -42,4 +47,6 @@ const userSchema = new Schema<IUser>(
 const User: mongoose.Model<IUser> =
   mongoose.models.User || mongoose.model<IUser>("User", userSchema);
 
-  export default User;
+
+export default User;
+

@@ -7,11 +7,8 @@ const validate = (schema: ZodSchema) => {
 
     if (!result.success) {
       res.status(400).json({
-        success: false,
-        message: "입력값이 올바르지 않습니다.",
-        errors: result.error.flatten().fieldErrors,
+        message: "입력값을 확인하세요.",
       });
-      
       return;
     }
 
@@ -19,3 +16,5 @@ const validate = (schema: ZodSchema) => {
     next();
   };  
 };
+
+export default validate;
