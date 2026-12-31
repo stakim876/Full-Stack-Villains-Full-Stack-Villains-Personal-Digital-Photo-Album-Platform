@@ -1,5 +1,7 @@
 "use client";
 
+// 입력값과 제출은 브라우저에서만 일어난다. 그래서 이 파일은 클라이언트 컴포넌트다.
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
@@ -17,6 +19,8 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const [pending, setPending] = useState(false);
 
   useEffect(() => {
+    // 이미 로그인한 사람이 로그인 화면에 오면 홈으로 보낸다.
+    // 쿠키가 없으면 401이 나고, 그때는 폼을 그대로 둔다.
     apiRequest<AuthUser>("/api/auth/me")
       .then(() => router.replace("/"))
       .catch(() => undefined);
@@ -28,6 +32,7 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
     setPending(true);
 
     try {
+      // 가입과 로그인은 화면만 다르고, 성공하면 서버가 같은 로그인 쿠키를 심는다.
       const path = mode === "signup" ? "/api/auth/signup" : "/api/auth/login";
       const body = 
         mode === "signup"
@@ -110,6 +115,7 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
             </p>
           ) : null}
 
+          {/* 요청이 끝나기 전에 다시 누르면 같은 가입이 두 번 갈 수 있어 버튼을 막는다. */}
           <button
             className="mt-2 h-11 cursor-pointer rounded-lg bg-violet-600 text-sm font-semibold text-white transition hover:bg-violet-700 disabled:cursor-default disabled:opacity-60"
             type="submit"

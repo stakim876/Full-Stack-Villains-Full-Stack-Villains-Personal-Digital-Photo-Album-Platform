@@ -9,6 +9,7 @@ export default function Home() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    // ready가 없으면 확인이 끝나기 전에 로그아웃 화면이 잠깐 보인다.
     apiRequest<AuthUser>("/api/auth/me")
       .then(setUser)
       .catch(() => setUser(null))
